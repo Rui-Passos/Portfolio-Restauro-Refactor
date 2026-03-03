@@ -1,0 +1,21 @@
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2026 {{ info.nome if info else 'Inês Sambado' }}</p>
+
+        <div class="footer-socials">
+            {% if info and info.instagram %}
+            <a href="{{ info.instagram }}" target="_blank"><i class="fab fa-instagram"></i></a>
+            {% endif %}
+
+            {% if info and info.linkedin %}
+            <a href="{{ info.linkedin }}" target="_blank"><i class="fab fa-linkedin"></i></a>
+            {% endif %}
+
+            {% if info and info.email %}
+            <a href="mailto:{{ info.email }}"><i class="fas fa-envelope"></i></a>
+            {% endif %}
+        </div>
+
+        <p class="footer-dev">Developed by Rui Passos</p>
+    </div>
+</footer>

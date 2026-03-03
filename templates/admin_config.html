@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Configuração do Site | Admin{% endblock %}
+
+{% block content %}
+<section class="admin-container">
+  <div class="container" style="max-width: 900px;">
+    <h1 class="mb-4">Configuração do Site</h1>
+
+    <form method="POST">
+
+      <h4 class="mt-4">Identidade</h4>
+      <div class="mb-3">
+        <label class="form-label">Nome</label>
+        <input class="form-control" name="nome" value="{{ info.nome or '' }}">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Título</label>
+        <input class="form-control" name="titulo" value="{{ info.titulo or '' }}">
+      </div>
+
+      <h4 class="mt-4">Sobre</h4>
+      <div class="mb-3">
+        <label class="form-label">Sobre mim</label>
+        <textarea class="form-control" name="sobre_mim" rows="6">{{ info.sobre_mim or '' }}</textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Especialidades</label>
+        <input class="form-control" name="especialidades" value="{{ info.especialidades or '' }}">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Formação</label>
+        <textarea class="form-control" name="formacao" rows="4">{{ info.formacao or '' }}</textarea>
+      </div>
+
+      <h4 class="mt-4">Contactos</h4>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input class="form-control" name="email" value="{{ info.email or '' }}">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Instagram (URL)</label>
+        <input class="form-control" name="instagram" value="{{ info.instagram or '' }}">
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">LinkedIn (URL)</label>
+        <input class="form-control" name="linkedin" value="{{ info.linkedin or '' }}">
+      </div>
+
+      <button class="btn btn-light">Guardar</button>
+      <a class="btn btn-outline-light ms-2" href="{{ url_for('admin.admin_dashboard') }}">Voltar</a>
+
+    </form>
+  </div>
+</section>
+{% endblock %}

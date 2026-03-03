@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Admin | Portfólio{% endblock %}
+
+{% block content %}
+
+<section style="padding: 100px 0; background: #fff;">
+    <div class="container">
+
+        <h1 style="margin-bottom: 30px;">
+            Área de Administração
+        </h1>
+
+        <a href="{{ url_for('admin.novo_projeto') }}"
+           class="btn btn-dark mb-4">
+            + Novo Projeto
+        </a>
+
+        <a href="{{ url_for('admin.config_site') }}" class="btn btn-outline-dark">
+            Configurar Site
+        </a>
+
+        {% if trabalhos %}
+            <div class="list-group">
+                {% for trabalho in trabalhos %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ trabalho.title }}</strong><br>
+                            <small class="text-muted">{{ trabalho.category }}</small>
+                        </div>
+
+                        <div>
+                            <a href="{{ url_for('admin.editar_projeto', id=trabalho.id) }}"
+                               class="btn btn-sm btn-outline-secondary">
+                                Editar
+                            </a>
+
+                            <form action="{{ url_for('admin.apagar_projeto', id=trabalho.id) }}"
+                                  method="post"
+                                  style="display:inline;">
+                                <button class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('Apagar este projeto?')">
+                                    Apagar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">
+                Ainda não existem projetos criados.
+            </p>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
