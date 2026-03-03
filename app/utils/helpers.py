@@ -1,15 +1,17 @@
 import os
 import uuid
 from typing import Optional
+
 from flask import current_app
 from werkzeug.utils import secure_filename
-from models import SiteSettings
 
+from app.extensions import db
+from app.models import SiteSettings
 
 ALLOWED_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
 
-def get_settings():
-    from app import db  # import local para evitar circular import
+
+def get_settings() -> SiteSettings:
     settings = SiteSettings.query.get(1)
     if not settings:
         settings = SiteSettings(id=1, nome="Inês Sambado", titulo="Conservação e Restauro")

@@ -1,7 +1,8 @@
 from flask import Blueprint, render_template, Response, url_for
 from datetime import date
-from models import Project
-from utils.helpers import get_settings
+
+from app.models import Project
+from app.utils.helpers import get_settings
 
 
 

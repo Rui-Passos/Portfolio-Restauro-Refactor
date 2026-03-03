@@ -1,8 +1,9 @@
 from flask import Blueprint, render_template, request, redirect, url_for
-from models import Project, ProjectImage, SiteSettings
-from extensions import db
-from utils.decorators import login_required
-from utils.helpers import save_image, delete_upload, get_settings
+
+from app.extensions import db
+from app.models import Project, ProjectImage
+from app.utils.decorators import login_required
+from app.utils.helpers import save_image, delete_upload, get_settings
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
 
